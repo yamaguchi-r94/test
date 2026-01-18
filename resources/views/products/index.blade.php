@@ -1,0 +1,103 @@
+<x-app-layout>
+    <x-slot name="header">
+        <span class="font-normal">商品一覧画面</span>
+    </x-slot>
+
+    <link rel="stylesheet" href="{{ asset('css/product.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <script src="{{ asset('js/products.js') }}" defer></script>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                {{-- 検索フォームエリア --}}
+                <div class="mb-8">
+                    <form action="{{ route('products.index') }}" method="GET" class="search-form">
+                        
+                        <input type="text" name="keyword" value="{{ request('keyword') }}" 
+                            placeholder="検索キーワード" class="input-field">
+
+                        <select name="company_id" class="input-field">
+                            <option value="">メーカー名を選択</option>
+                            @foreach ($companies as $company)
+                                <option value="{{ $company->id }}" 
+                                    {{ request('company_id') == $company->id ? 'selected' : '' }}>
+                                    {{ $company->company_name }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        {{-- 💡 検索ボタンが潰れないようにクラスを適用 --}}
+                        <button type="submit" class="btn-base btn-orange px-6 search-button">
+                            検索
+                        </button>
+                        
+                    </form>
+                </div>
+
+                <table class="min-w-full">
+                    <thead>
+                        <tr>
+                            <th class="border px-4 py-3 text-left">商品名</th>
+                            <th class="border px-4 py-3 text-left">価格</th>
+                            <th class="border px-4 py-3 text-left">在庫数</th>
+                            <th class="border px-4 py-3 text-left">メーカー名</th>
+                            <th class="border px-4 py-3 text-center">
+                                <a href="{{ route('products.create') }}" 
+                                    class="btn-base btn-orange text-sm">
+                                    新規登録
+                                </a>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($products as $product)
+                            <tr class="hover:bg-gray-50">
+                                <td class="border px-4 py-3 align-middle">
+                                    {{ $product->product_name }}
+                                </td>
+                                <td class="border px-4 py-3 align-middle">
+                                    {{ $product->price }}円
+                                </td>
+                                <td class="border px-4 py-3 align-middle">
+                                    {{ $product->stock }}
+                                </td>
+                                <td class="border px-4 py-3 align-middle">
+                                    {{ $product->company->company_name ?? 'なし' }}
+                                </td>
+                                <td class="border px-4 py-3 align-middle">
+                                    <div class="flex justify-center items-center gap-3">
+                                        <a href="{{ route('products.show', $product->id) }}" 
+                                            class="btn-base btn-orange text-sm">
+                                            詳細
+                                        </a>
+
+                                        <form action="{{ route('products.destroy', $product->id) }}" 
+                                            method="POST" class="m-0">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button" 
+                                                class="js-delete-btn bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded text-sm">
+                                                削除
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg">
+            <p class="mb-4">本当に削除しますか？</p>
+            <div class="flex justify-end gap-4">
+                <button id="modal-cancel" class="btn-base btn-gray">キャンセル</button>
+                <button id="modal-ok" class="bg-red-500 text-white px-4 py-2 rounded font-bold">削除</button>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

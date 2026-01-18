@@ -1,0 +1,74 @@
+/* public/css/product.css */
+
+.product-form-container {
+    margin-top: 1rem;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* 間隔をあける */
+}
+
+.search-button {
+    white-space: nowrap; /* 文字を改行させない */
+    flex-shrink: 0;      /* ボタンが圧縮されるのを防ぐ */
+}
+/* 項目の親コンテナ */
+.product-detail-container {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.detail-label {
+    width: 120px;       /* ラベル幅を少し縮小 */
+    flex-shrink: 0;
+    font-weight: bold;
+    margin-right: 1rem; /* スペースを半分に調整 */
+    color: #374151;
+}
+
+.detail-content {
+    flex-grow: 1;
+}
+
+/* .detail-label {
+    width: 150px;
+    flex-shrink: 0;
+    font-weight: bold;
+    padding-top: 2px; 
+} */
+
+.product-image {
+    width: 8rem;
+    height: auto;
+    object-fit: cover;
+    /* 上の余白をリセット */
+    margin-top: 0; 
+}
+
+.product-label {
+    display: block;
+    color: #374151;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.required-mark {
+    color: #ef4444;
+    margin-left: 0.25rem;
+}
+
+.input-field {
+    flex-grow: 1;       /* 入力欄を横いっぱいに広げる */
+    border-color: #d1d5db;
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.input-field:focus {
+    border-color: #f97316;
+    --tw-ring-color: #f97316;
+}
