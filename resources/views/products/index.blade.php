@@ -9,6 +9,19 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            {{-- 成功メッセージ --}}
+            @if (session('success'))
+                <div class="auth-success-message auth-card-container">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            {{-- システムエラー（try-catch用） --}}
+            @if (session('error'))
+                <div class="auth-error-list auth-card-container">
+                    {{ session('error') }}
+                </div>
+            @endif
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 {{-- 検索フォームエリア --}}
                 <div class="mb-8">
@@ -27,7 +40,6 @@
                             @endforeach
                         </select>
 
-                        {{-- 💡 検索ボタンが潰れないようにクラスを適用 --}}
                         <button type="submit" class="btn-base btn-orange px-6 search-button">
                             検索
                         </button>
@@ -38,6 +50,9 @@
                 <table class="min-w-full">
                     <thead>
                         <tr>
+                            {{-- 追加箇所：商品名の左側にIDと画像ヘッダー --}}
+                            <th class="border px-4 py-3 text-left">ID</th>
+                            <th class="border px-4 py-3 text-left">商品画像</th>
                             <th class="border px-4 py-3 text-left">商品名</th>
                             <th class="border px-4 py-3 text-left">価格</th>
                             <th class="border px-4 py-3 text-left">在庫数</th>
@@ -53,6 +68,18 @@
                     <tbody>
                         @foreach ($products as $product)
                             <tr class="hover:bg-gray-50">
+                                {{-- 追加箇所：IDの表示 --}}
+                                <td class="border px-4 py-3 align-middle">
+                                    {{ $product->id }}
+                                </td>
+                                {{-- 追加箇所：商品画像の表示 --}}
+                                <td class="border px-4 py-3 align-middle">
+                                    @if ($product->img_path)
+                                        <img src="{{ asset($product->img_path) }}" alt="商品画像" class="w-16 h-auto">
+                                    @else
+                                        <span class="text-gray-400 text-xs">画像なし</span>
+                                    @endif
+                                </td>
                                 <td class="border px-4 py-3 align-middle">
                                     {{ $product->product_name }}
                                 </td>

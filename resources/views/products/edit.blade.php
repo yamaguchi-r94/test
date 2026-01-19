@@ -12,7 +12,14 @@
             </div>
         @endif
 
-        {{-- 日本語エラーメッセージ --}}
+        {{-- システムエラー（try-catch用） --}}
+        @if (session('error'))
+            <div class="auth-error-list auth-card-container">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        {{-- バリデーションエラーメッセージ --}}
         @if ($errors->any())
             <div class="auth-error-list auth-card-container">
                 <ul class="list-disc list-inside text-sm">

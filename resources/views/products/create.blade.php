@@ -11,6 +11,12 @@
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="auth-error-list auth-card-container">
+                {{ session('error') }}
+            </div>
+        @endif
+
         @if ($errors->any())
             <div class="auth-error-list auth-card-container">
                 <ul class="list-disc list-inside text-sm">
