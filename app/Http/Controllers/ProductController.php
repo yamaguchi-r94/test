@@ -12,13 +12,26 @@ use Exception;
 class ProductController extends Controller
 {
     public function index(Request $request) {
-        $keyword = $request->input('keyword');
-        $company_id = $request->input('company_id');
-
         $product_model = new Product();
-        $products = $product_model->searchProducts($keyword, $company_id);
+        $params = $request->only([
+            'keyword',
+            'company_id',
+            'min_price',
+            'max_price',
+            'min_stock',
+            'max_stock',
+            'sort',
+            'direction'
+        ]);
 
+        $products = $product_model->searchProducts($params)->load('company');
         $companies = Company::all();
+
+        if ($request->ajax()) {
+            return response()->json([
+                'products' => $products
+            ]);
+        }
 
         return view('products.index', compact('products', 'companies'));
     }
@@ -68,11 +81,12 @@ class ProductController extends Controller
 
             $product->delete();
             DB::commit();
-            return redirect()->route('products.index')->with('success', '商品を削除しました。');
+
+            return response()->json(['success' => '商品を削除しました。']);
 
         } catch (Exception $exception) {
             DB::rollBack();
-            return redirect()->route('products.index')->with('error', '削除に失敗しました。');
+            return response()->json(['error' => '削除に失敗しました。'], 500);
         }
     }
 

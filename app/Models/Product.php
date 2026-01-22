@@ -23,18 +23,37 @@ class Product extends Model
     /**
      * 商品一覧を検索条件付きで取得
      */
-    public function searchProducts($keyword, $company_id) {
+    public function searchProducts($params) {
         $query = Product::query();
 
-        if ($keyword) {
-            $query->where('product_name', 'LIKE', '%' . $keyword . '%');
+        if (!empty($params['keyword'])) {
+            $query->where('product_name', 'LIKE', '%' . $params['keyword'] . '%');
         }
 
-        if ($company_id) {
-            $query->where('company_id', $company_id);
+        if (!empty($params['company_id'])) {
+            $query->where('company_id', $params['company_id']);
         }
 
-        return $query->get();
+        if (!empty($params['min_price'])) {
+            $query->where('price', '>=', $params['min_price']);
+        }
+
+        if (!empty($params['max_price'])) {
+            $query->where('price', '<=', $params['max_price']);
+        }
+
+        if (!empty($params['min_stock'])) {
+            $query->where('stock', '>=', $params['min_stock']);
+        }
+
+        if (!empty($params['max_stock'])) {
+            $query->where('stock', '<=', $params['max_stock']);
+        }
+
+        $sort = $params['sort'] ?? 'id';
+        $direction = $params['direction'] ?? 'desc';
+
+        return $query->orderBy($sort, $direction)->get();
     }
 
     public function company() {
